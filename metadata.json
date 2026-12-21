@@ -1,0 +1,8 @@
+{
+  "name": "The Lost Meridian",
+  "description": "An R-rated, Devil May Cry-inspired HD-2D Stylish Action game set inside the abyssal Bermuda Triangle Coreworld.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brass: #9A7B4F;
+    --brass-bright: #D6B06C;
+    --brass-dark: #4A3820;
+    --obsidian: #14161D;
+    --obsidian-deep: #0B0D14;
+    --crimson: #B81D24;
+    --crimson-bright: #FF2E38;
+    --cyan: #2EE6D6;
+    --violet: #B44CFF;
+    --amber: #FFB347;
+    --ochre: #D9A434;
+    --bone: #ECE4D4;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0B0D14;
+    font-family: 'Cinzel', Georgia, serif;
+  }
+}
+
+.font-display {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-pixel {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+}
+
+.font-retro {
+  font-family: 'VT323', 'Courier New', monospace;
+}
+
+.pixel-crisp {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.hard-shadow {
+  text-shadow: 2px 2px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+}
+
+.hard-shadow-sm {
+  text-shadow: 1px 1px 0 #000, -1px 0 0 #000, 0 -1px 0 #000;
+}
+
+.brass-frame {
+  background: linear-gradient(180deg, rgba(22, 24, 33, 0.94) 0%, rgba(12, 13, 19, 0.96) 100%);
+  border: 2px solid #9A7B4F;
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 176, 108, 0.25),
+    inset 0 0 18px rgba(0, 0, 0, 0.85),
+    0 4px 16px rgba(0, 0, 0, 0.75);
+}
+
+.brass-frame-crimson {
+  background: linear-gradient(180deg, rgba(28, 14, 18, 0.95) 0%, rgba(14, 10, 14, 0.97) 100%);
+  border: 2px solid #9A7B4F;
+  box-shadow:
+    inset 0 0 0 1px rgba(184, 29, 36, 0.45),
+    inset 0 0 16px rgba(0, 0, 0, 0.9),
+    0 4px 18px rgba(0, 0, 0, 0.85);
+}
+
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 0 8px rgba(255, 68, 34, 0.85)) drop-shadow(2px 2px 0 #000);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.04);
+    filter: drop-shadow(0 0 14px rgba(255, 179, 71, 0.95)) drop-shadow(2px 2px 0 #000);
+  }
+}
+
+@keyframes rankPop {
+  0% {
+    transform: scale(1.45) rotate(-4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes floatDamage {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -85%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -180%) scale(0.88);
+  }
+}
+
+.animate-flame {
+  animation: flameFlicker 0.55s ease-in-out infinite;
+}
+
+.animate-rank-pop {
+  animation: rankPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-damage-pop {
+  animation: floatDamage 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flame,
+  .animate-rank-pop {
+    animation: none;
+  }
+}
